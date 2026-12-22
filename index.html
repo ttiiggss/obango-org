@@ -51,6 +51,8 @@
   .card:hover { border-color:var(--hot); box-shadow:0 0 16px rgba(0,255,120,.12); }
   .card h3 { margin:0 0 .35em; color:var(--ink); font-size:.95em; letter-spacing:.06em; }
   .card p { margin:0 0 .8em; font-size:.88em; }
+  .plain h3 { font-size:1.02em; letter-spacing:0; }
+  .plain p { font-size:.95em; }
   .price { color:var(--hot); font-size:.9em; letter-spacing:.08em; }
   .tiers { display:grid; grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); gap:14px; margin-top:1.4em; align-items:start; }
   .tier { border:1px solid var(--line); background:var(--card); padding:1.2em; }
@@ -77,6 +79,7 @@
 <header>
   <span class="brand">obango.org<b>&#9608;</b></span>
   <nav>
+    <a href="#help">for humans</a>
     <a href="#services">services</a>
     <a href="#packages">packages</a>
     <a href="#about">about</a>
@@ -98,9 +101,33 @@
   </p>
 </section>
 
+<section id="help">
+  <h2>NOT A TECHIE? START HERE.</h2>
+  <p class="lede">You don't need the vocabulary — you need the outcome. Find the sentence that
+  sounds like your week; that's the job. Technical specs for the same list live further down,
+  for anyone who speaks machine. Prices are the same on both menus.</p>
+  <!-- shortcut: plain cards mirror the SERVICES menu prices 1:1; update both lists together. upgrade if prices go dynamic. -->
+  <div class="grid plain">
+    <div class="card"><h3>&ldquo;I have a recording and need it in writing&rdquo;</h3><p>Meeting, lecture, interview, voicemail — typed out, readable, on time. Runs on my own computer, so the recording never gets uploaded to some stranger's website.</p><span class="price">from $30</span></div>
+    <div class="card"><h3>&ldquo;This file won't open / it's too big to send&rdquo;</h3><p>Video, audio, or photo files coaxed into the shape whatever you own can actually play and email can actually carry.</p><span class="price">from $25</span></div>
+    <div class="card"><h3>&ldquo;Get this book onto my ereader&rdquo;</h3><p>PDF, Kindle, plain old epub — conversions that keep chapters, pictures, and your place in line.</p><span class="price">from $15</span></div>
+    <div class="card"><h3>&ldquo;I do the same boring typing every day&rdquo;</h3><p>The computer learns to do it instead. You press a button; the spreadsheet, emails, and file-naming take care of themselves.</p><span class="price">from $120</span></div>
+    <div class="card"><h3>&ldquo;I want prices or info from a bunch of websites&rdquo;</h3><p>Automated watching: the sites get checked on a schedule and you get a tidy list — a spreadsheet, an alert, whatever you actually use.</p><span class="price">from $150</span></div>
+    <div class="card"><h3>&ldquo;I want a bot in my Discord / group chat&rdquo;</h3><p>Games, moderation, alerts, or an AI that chats like your crew does. Set up, deployed, explained without a whiteboard.</p><span class="price">from $250</span></div>
+    <div class="card"><h3>&ldquo;If this happens, I want to know immediately&rdquo;</h3><p>Website down, server full, package delivered, price dropped — you get a ping on your phone the moment it matters.</p><span class="price">from $180</span></div>
+    <div class="card"><h3>&ldquo;I want my own cloud, not someone else's&rdquo;</h3><p>Your photos, files, media, and passwords served from your own hardware. One bill, zero ads, nobody mining your life for product ideas.</p><span class="price">from $300</span></div>
+    <div class="card"><h3>&ldquo;The WiFi dies in the back bedroom&rdquo;</h3><p>Router, boxes, and cables arranged so the signal reaches everywhere — the boring, permanent fix, not a range-extender stickybeak.</p><span class="price">from $400</span></div>
+    <div class="card"><h3>&ldquo;I think I've been hacked / is my stuff exposed?&rdquo;</h3><p>Someone checks from the outside, finds what a stranger can see, and shuts the open doors. Report written in English, not compliance-speak.</p><span class="price">from $350</span></div>
+    <div class="card"><h3>&ldquo;Can I run ChatGPT without the cloud?&rdquo;</h3><p>Yes — on your own computer, no subscription, no one reading your prompts. Setup, the right model for your hardware, and it's private.</p><span class="price">from $250</span></div>
+    <div class="card"><h3>&ldquo;I need a website, not an agency&rdquo;</h3><p>Fast, clean, done this week, and you own it outright. No page-builder ransom, no $40/mo for a digital business card.</p><span class="price">from $200</span></div>
+    <div class="card"><h3>&ldquo;I bought some crypto thing and it's a space heater&rdquo;</h3><p>Rigs and nodes that stopped cooperating get diagnosed, fixed, or turned into something useful. Hardware in hand, your wallets stay yours.</p><span class="price">from $200</span></div>
+  </div>
+  <p class="note" style="margin-top:1.4em">None of these sound right? That's fine too — <a href="#contact">describe the problem in your own words</a> and I'll tell you what it actually is.</p>
+</section>
+
 <section id="services">
   <h2>SERVICES</h2>
-  <p class="note">All prices AUD, starting points per job. Fixed quote before anything starts — no hourly surprises.</p>
+  <p class="note">For those who speak machine. Prices as above — AUD, starting points per job. Fixed quote before anything starts, no hourly surprises.</p>
   <div class="grid">
     <div class="card"><h3>Transcription &amp; captions</h3><p>Speech in, text out. Runs locally on my own hardware — your audio never visits someone else's cloud.</p><span class="price">from $30</span></div>
     <div class="card"><h3>Audio / video conversion</h3><p>Formats, compression, subs, extraction, repair. ffmpeg handles it; I've been doing this since it counted frames by hand.</p><span class="price">from $25</span></div>
