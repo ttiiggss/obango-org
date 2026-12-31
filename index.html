@@ -306,14 +306,28 @@ static-sites   telegram    transcription unifi
 <script>
 const c=document.getElementById('rain'),x=c.getContext('2d');
 const G="アイウエオカキクケコサシスセソタチツテトナニヌネノ10".split("");
-const FS=14;let W,H,d=[];
-function size(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;d=Array(Math.max(1,Math.floor(W/FS))).fill(0).map(()=>Math.random()*-60);}
+const FS=14;let W,H,d=[],amp=[],ph=[];
+function size(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;
+  const n=Math.max(1,Math.floor(W/FS));
+  d=Array(n).fill(0).map(()=>Math.random()*-60);
+  amp=Array(n).map(()=>7+Math.random()*9);
+  ph=Array(n).map(()=>Math.random()*6.28);}
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
   size();addEventListener("resize",size);
-  setInterval(()=>{x.fillStyle="rgba(2,10,6,.08)";x.fillRect(0,0,W,H);
-    x.fillStyle="#2ee27a";x.font=FS+"px monospace";
-    d.forEach((y,i)=>{x.fillText(G[Math.random()*G.length|0],i*FS+4,y*FS);
-      d[i]=y*FS>H&&Math.random()>.975?0:y+1;});},55);
+  let mx=-999,my=-999;
+  const hero=document.querySelector(".tvhero");
+  const aim=e=>{const r=c.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;};
+  hero.addEventListener("mousemove",aim);
+  hero.addEventListener("touchmove",e=>aim(e.touches[0]),{passive:true});
+  hero.addEventListener("mouseleave",()=>{mx=my=-999;});
+  setInterval(()=>{const t=Date.now();x.fillStyle="rgba(2,10,6,.08)";x.fillRect(0,0,W,H);
+    x.font=FS+"px monospace";
+    d.forEach((y,i)=>{const cy=y*FS;
+      const cx=i*FS+4+Math.sin(cy*0.02+ph[i]+t*0.0015)*amp[i];   // sway = spatial wavelength ~315px + slow temporal drift
+      const near=Math.hypot(cx-mx,cy-my)<90;
+      x.fillStyle=near?"#c9ffdc":"#2ee27a";
+      x.fillText(G[Math.random()*G.length|0],cx,cy);
+      d[i]=cy>H&&Math.random()>.975?0:y+(near?.3:1);});},55);
 }
 </script>
 </body>
