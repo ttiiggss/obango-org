@@ -310,8 +310,8 @@ const FS=14;let W,H,d=[],amp=[],ph=[];
 function size(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;
   const n=Math.max(1,Math.floor(W/FS));
   d=Array(n).fill(0).map(()=>Math.random()*-60);
-  amp=Array(n).map(()=>7+Math.random()*9);
-  ph=Array(n).map(()=>Math.random()*6.28);}
+  amp=Array(n).fill(0).map(()=>7+Math.random()*9);
+  ph=Array(n).fill(0).map(()=>Math.random()*6.28);}
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
   size();addEventListener("resize",size);
   let mx=-999,my=-999;
