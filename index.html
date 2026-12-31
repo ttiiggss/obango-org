@@ -128,10 +128,6 @@
 
   .card .stack { display:block; margin-top:.8em; font-size:.72em; letter-spacing:.04em; opacity:.55; }
 
-  .tvhero { position:relative; overflow:hidden; }
-  #rain { position:absolute; inset:0; width:100%; height:100%; z-index:0; display:block; }
-  .tv { -webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 52%, #000 62%, transparent 97%);
-        mask-image:radial-gradient(ellipse 72% 70% at 50% 52%, #000 62%, transparent 97%); }
 </style>
 </head>
 <body>
@@ -151,7 +147,6 @@
 <main>
 
 <section class="tvhero">
-<canvas id="rain"></canvas>
 <div class="tv">
   <div class="screen">
     <div class="static"></div>
@@ -303,30 +298,5 @@ static-sites   telegram    transcription unifi
 
 <footer>© obango 2026 — MELBOURNE AU — SAME GREEN SIGNAL AS OBANGO.ORG<b style="color:var(--hot)">&#9608;</b></footer>
 
-<script>
-const c=document.getElementById('rain'),x=c.getContext('2d');
-const G="アイウエオカキクケコサシスセソタチツテトナニヌネノ10".split("");
-const FS=14;let W,H,d=[];
-function size(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;
-  const n=Math.max(1,Math.floor(W/FS));
-  d=Array(n).fill(0).map(()=>Math.random()*-60);}
-if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
-  size();addEventListener("resize",size);
-  let mx=-999,my=-999;
-  const hero=document.querySelector(".tvhero");
-  const aim=e=>{const r=c.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;};
-  hero.addEventListener("mousemove",aim);
-  hero.addEventListener("touchmove",e=>aim(e.touches[0]),{passive:true});
-  hero.addEventListener("mouseleave",()=>{mx=my=-999;});
-  setInterval(()=>{x.fillStyle="rgba(2,10,6,.08)";x.fillRect(0,0,W,H);
-    x.font=FS+"px monospace";
-    d.forEach((y,i)=>{const cy=y*FS;
-      const cx=i*FS+4;   // straight down, no sway
-      const near=Math.hypot(cx-mx,cy-my)<90;
-      x.fillStyle=near?"#c9ffdc":"#2ee27a";
-      x.fillText(G[Math.random()*G.length|0],cx,cy);
-      d[i]=cy>H&&Math.random()>.975?0:y+(near?.3:1);});},55);
-}
-</script>
 </body>
 </html>
