@@ -306,12 +306,10 @@ static-sites   telegram    transcription unifi
 <script>
 const c=document.getElementById('rain'),x=c.getContext('2d');
 const G="アイウエオカキクケコサシスセソタチツテトナニヌネノ10".split("");
-const FS=14;let W,H,d=[],amp=[],ph=[];
+const FS=14;let W,H,d=[];
 function size(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;
   const n=Math.max(1,Math.floor(W/FS));
-  d=Array(n).fill(0).map(()=>Math.random()*-60);
-  amp=Array(n).fill(0).map(()=>4+Math.random()*5);
-  ph=Array(n).fill(0).map(()=>Math.random()*6.28);}
+  d=Array(n).fill(0).map(()=>Math.random()*-60);}
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
   size();addEventListener("resize",size);
   let mx=-999,my=-999;
@@ -323,7 +321,7 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
   setInterval(()=>{x.fillStyle="rgba(2,10,6,.08)";x.fillRect(0,0,W,H);
     x.font=FS+"px monospace";
     d.forEach((y,i)=>{const cy=y*FS;
-      const cx=i*FS+4+Math.sin(cy*0.02+ph[i])*amp[i];   // static S-curve per column: bends as you look down the stream, never slides sideways
+      const cx=i*FS+4;   // straight down, no sway
       const near=Math.hypot(cx-mx,cy-my)<90;
       x.fillStyle=near?"#c9ffdc":"#2ee27a";
       x.fillText(G[Math.random()*G.length|0],cx,cy);
