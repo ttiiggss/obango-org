@@ -310,7 +310,7 @@ const FS=14;let W,H,d=[],amp=[],ph=[];
 function size(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;
   const n=Math.max(1,Math.floor(W/FS));
   d=Array(n).fill(0).map(()=>Math.random()*-60);
-  amp=Array(n).fill(0).map(()=>7+Math.random()*9);
+  amp=Array(n).fill(0).map(()=>4+Math.random()*5);
   ph=Array(n).fill(0).map(()=>Math.random()*6.28);}
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
   size();addEventListener("resize",size);
@@ -320,10 +320,10 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
   hero.addEventListener("mousemove",aim);
   hero.addEventListener("touchmove",e=>aim(e.touches[0]),{passive:true});
   hero.addEventListener("mouseleave",()=>{mx=my=-999;});
-  setInterval(()=>{const t=Date.now();x.fillStyle="rgba(2,10,6,.08)";x.fillRect(0,0,W,H);
+  setInterval(()=>{x.fillStyle="rgba(2,10,6,.08)";x.fillRect(0,0,W,H);
     x.font=FS+"px monospace";
     d.forEach((y,i)=>{const cy=y*FS;
-      const cx=i*FS+4+Math.sin(cy*0.02+ph[i]+t*0.0015)*amp[i];   // sway = spatial wavelength ~315px + slow temporal drift
+      const cx=i*FS+4+Math.sin(cy*0.02+ph[i])*amp[i];   // static S-curve per column: bends as you look down the stream, never slides sideways
       const near=Math.hypot(cx-mx,cy-my)<90;
       x.fillStyle=near?"#c9ffdc":"#2ee27a";
       x.fillText(G[Math.random()*G.length|0],cx,cy);
